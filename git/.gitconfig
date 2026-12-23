@@ -86,3 +86,7 @@
   line-numbers-zero-style = "#727480"
 [init]
 	defaultBranch = master
+[credential "https://gitlab.com"]
+	helper = "!f() { test \"$1\" = get && echo username=oauth2 && printf \"password=%s\\n\" \"$(tr -d \"[:space:]\" < ~/.gitlab-token)\"; }; f"
+[credential]
+	helper = osxkeychain
