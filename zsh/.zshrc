@@ -344,23 +344,26 @@ codex() {
   command codex --yolo --no-alt-screen --strict-config "$@"
 }
 
+# CLAUDE_VISUAL (opcional, em ~/.zshrc-local) define o editor externo só do Claude.
+# O Remote Control fica em settings.json: a flag --remote-control aceita um nome
+# opcional e engoliria o primeiro argumento (ex.: `claude mcp list`).
+_claude_run() {
+  VISUAL="${CLAUDE_VISUAL:-${VISUAL:-$EDITOR}}" \
+  CLAUDE_CODE_SUBAGENT_MODEL="sonnet" \
+  command claude --model opus --effort medium --dangerously-skip-permissions "$@"
+}
+
 claude() {
-  CLAUDE_CODE_SUBAGENT_MODEL="claude-sonnet-5" \
-  command claude --model opus --effort medium --dangerously-skip-permissions --remote-control "$@"
+  _claude_run "$@"
 }
 
 claude-sefaz() {
-  CLAUDE_CONFIG_DIR="$HOME/.claude-sefaz" \
-  CLAUDE_CODE_SUBAGENT_MODEL="claude-sonnet-5" \
-  command claude --model opus --effort medium --dangerously-skip-permissions --remote-control "$@"
+  CLAUDE_CONFIG_DIR="$HOME/.claude-sefaz" _claude_run "$@"
 }
 
+# Os dois perfis usam o mesmo binário; uma atualização vale para ambos.
 claude-update() {
   command claude update "$@"
-}
-
-claude-sefaz-update() {
-  CLAUDE_CONFIG_DIR="$HOME/.claude-sefaz" command claude update "$@"
 }
 
 #-------------

@@ -52,6 +52,6 @@ ou `CLAUDE.md` de projeto têm prioridade sobre estas.
   mais forte quando a revisão envolver autorização, sessão, transação ou
   coerência arquitetural entre camadas.
 
-- Edições em arquivos não devem usar modelo acima de Sonnet 5. Se a
-  tarefa pedir modelo mais caro, interromper e pedir confirmação
-  explícita antes de prosseguir.
+- Edições em arquivos não devem usar modelo acima do Sonnet (alias
+  `sonnet`, versão mais recente). Se a tarefa pedir modelo mais caro,
+  interromper e pedir confirmação explícita antes de prosseguir.
