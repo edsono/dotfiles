@@ -86,7 +86,6 @@
   line-numbers-zero-style = "#727480"
 [init]
 	defaultBranch = master
-[credential "https://gitlab.com"]
-	helper = "!f() { test \"$1\" = get && echo username=oauth2 && printf \"password=%s\\n\" \"$(tr -d \"[:space:]\" < ~/.gitlab-token)\"; }; f"
-[credential]
-	helper = osxkeychain
+# Ajustes por máquina (credenciais etc.); o Git ignora se o arquivo não existir.
+[include]
+	path = ~/.gitconfig-local
